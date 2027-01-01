@@ -1,1 +1,420 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090c">
+<title>KYVORA — Imagine Beyond</title>
+
+<style>
+:root{
+--bg:#08090c;
+--panel:#111319;
+--text:#f5f7fb;
+--muted:#9ba3b4;
+--accent:#a78bfa;
+--cyan:#67e8f9;
+--line:#292e3a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+margin:0;background:var(--bg);color:var(--text);
+font-family:Inter,system-ui,sans-serif;overflow-x:hidden
+}
+body:before{
+content:"";position:fixed;inset:-20%;z-index:-1;
+background:
+radial-gradient(ellipse at 15% 10%,#28204c55,transparent 38%),
+radial-gradient(ellipse at 85% 45%,#0d536055,transparent 35%);
+animation:ambient 12s ease-in-out infinite alternate
+}
+@keyframes ambient{
+to{transform:translate3d(2%,-2%,0) scale(1.08)}
+}
+a{color:inherit;text-decoration:none}
+.nav{
+height:72px;display:flex;align-items:center;
+justify-content:space-between;padding:0 6%;
+border-bottom:1px solid #ffffff12;
+position:sticky;top:0;background:#08090cdd;
+backdrop-filter:blur(16px);z-index:10
+}
+.brand{font-size:1.35rem;font-weight:900;letter-spacing:.18em}
+.brand span{color:var(--accent)}
+.navlinks{display:flex;gap:25px;color:var(--muted);font-size:.9rem}
+.btn{
+border:1px solid #ffffff25;background:white;color:#090a0e;
+border-radius:999px;padding:11px 18px;
+font-weight:750;cursor:pointer;transition:.2s
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px #a78bfa33}
+.btn.ghost{background:transparent;color:white}
+.hero{
+min-height:590px;padding:95px 8% 75px;
+display:grid;grid-template-columns:1.1fr .9fr;
+align-items:center;gap:35px;max-width:1400px;margin:auto
+}
+.eyebrow{color:var(--cyan);font-size:.78rem;letter-spacing:.2em;font-weight:800}
+.hero h1{font-size:clamp(3.2rem,7vw,6.8rem);line-height:.94;letter-spacing:-.065em;margin:20px 0}
+.gradient{
+background:linear-gradient(100deg,#fff 15%,#b9a5ff 55%,#72e7ef);
+-webkit-background-clip:text;background-clip:text;color:transparent
+}
+.hero p{color:var(--muted);font-size:1.1rem;line-height:1.75;max-width:570px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero-visual{height:380px;position:relative;display:grid;place-items:center}
+.orb{
+width:min(300px,70vw);aspect-ratio:1;border-radius:50%;
+background:radial-gradient(circle at 35% 28%,#fff 0,#b9a5ff 8%,#6650bb 28%,#1c1d38 58%,#08090c 72%);
+box-shadow:0 0 70px #8b5cf655,inset -25px -25px 55px #050509;
+animation:float 5s ease-in-out infinite
+}
+.orb:after{
+content:"";position:absolute;inset:12%;
+border:1px solid #c4b5fd88;border-radius:50%;
+transform:rotateX(68deg) rotateZ(-20deg) scale(1.45)
+}
+@keyframes float{50%{transform:translateY(-18px) rotate(5deg)}}
+.float-tag{
+position:absolute;background:#171a22cc;border:1px solid #ffffff25;
+padding:12px 16px;border-radius:14px;
+backdrop-filter:blur(10px);font-size:.85rem
+}
+.tag1{top:40px;right:0}
+.tag2{bottom:45px;left:0}
+section{padding:70px 7%;max-width:1400px;margin:auto}
+.section-head{
+display:flex;justify-content:space-between;gap:25px;
+align-items:end;margin-bottom:28px
+}
+.section-head h2{font-size:clamp(2rem,4vw,3.4rem);letter-spacing:-.05em}
+.section-head p{color:var(--muted);max-width:470px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feature{
+background:linear-gradient(145deg,#171a22,#0e1016);
+border:1px solid var(--line);border-radius:22px;
+padding:25px;min-height:185px;transition:.25s
+}
+.feature:hover{transform:translateY(-5px);border-color:#a78bfa88}
+.feature .ico{font-size:1.5rem}
+.feature h3{margin:17px 0 8px}
+.feature p{color:var(--muted);line-height:1.6}
+.workspace{display:grid;grid-template-columns:1.25fr .75fr;gap:18px}
+.panel{
+background:#101219;border:1px solid var(--line);
+border-radius:22px;padding:20px;min-width:0
+}
+.sub{color:var(--muted);font-size:.88rem}
+.canvas-wrap{
+height:360px;background:radial-gradient(circle at 50% 45%,#292344,#0b0d13 70%);
+border:1px solid #ffffff12;border-radius:16px;
+overflow:hidden;margin-top:16px
+}
+.canvas-wrap canvas{display:block;width:100%;height:100%}
+.controls{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.controls input{
+min-width:0;flex:1;background:#090b10;border:1px solid var(--line);
+border-radius:12px;padding:12px;color:white
+}
+.controls button,.chat-form button{
+border:0;border-radius:12px;background:#a78bfa;
+color:#0b0914;font-weight:800;padding:11px 15px;cursor:pointer
+}
+.note{font-size:.78rem;color:#8f98aa;line-height:1.5;margin-top:10px}
+.chatbox{
+height:360px;display:flex;flex-direction:column;margin-top:16px;
+background:#090b10;border:1px solid #ffffff12;border-radius:16px;overflow:hidden
+}
+.chat-messages{
+padding:14px;overflow:auto;flex:1;
+display:flex;flex-direction:column;gap:10px
+}
+.bubble{padding:11px 13px;border-radius:14px;max-width:90%;font-size:.9rem}
+.bot{background:#1b1d29;align-self:flex-start}
+.user{background:#57449a;align-self:flex-end}
+.chat-form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+.chat-form input{
+flex:1;min-width:0;background:#11141c;color:white;
+border:1px solid var(--line);border-radius:11px;padding:11px
+}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.about-card{
+border:1px solid var(--line);
+background:linear-gradient(140deg,#171a22,#0d0f14);
+border-radius:22px;padding:28px
+}
+.about-card p{color:var(--muted);line-height:1.75}
+.contact{
+display:flex;align-items:center;justify-content:space-between;
+gap:20px;flex-wrap:wrap;
+background:linear-gradient(110deg,#24203c,#101a23);
+border:1px solid #a78bfa55;border-radius:24px;padding:30px
+}
+footer{
+padding:30px 7%;border-top:1px solid #ffffff12;
+color:var(--muted);display:flex;justify-content:space-between;
+gap:12px;flex-wrap:wrap;font-size:.85rem
+}
+.reveal{opacity:0;transform:translateY(24px);animation:reveal .8s ease forwards}
+.delay1{animation-delay:.15s}
+.delay2{animation-delay:.3s}
+.delay3{animation-delay:.45s}
+@keyframes reveal{to{opacity:1;transform:translateY(0)}}
+@media(max-width:850px){
+.hero{grid-template-columns:1fr;padding-top:70px}
+.hero-visual{height:300px}
+.grid{grid-template-columns:1fr 1fr}
+.workspace,.about{grid-template-columns:1fr}
+.navlinks{display:none}
+}
+@media(max-width:560px){
+.grid{grid-template-columns:1fr}
+.nav{padding:0 5%}
+.hero{padding-left:6%;padding-right:6%}
+section{padding:55px 5%}
+.section-head{display:block}
+.canvas-wrap,.chatbox{height:300px}
+}
+</style>
+</head>
+
+<body>
+<header class="nav">
+<a class="brand" href="#home">KYV<span>O</span>RA</a>
+<nav class="navlinks">
+<a href="#features">Features</a>
+<a href="#create">3D Create</a>
+<a href="#kiv">Meet KIV</a>
+<a href="#about">About</a>
+</nav>
+<a class="btn ghost" href="#create">Explore</a>
+</header>
+
+<main>
+<section class="hero" id="home">
+<div>
+<div class="eyebrow reveal">A NEW WORLD OF POSSIBILITIES</div>
+<h1 class="reveal delay1">Imagine.<br><span class="gradient">Create.</span><br>Go beyond.</h1>
+<p class="reveal delay2">Welcome to KYVORA — a place to explore ideas, build 3D concepts, and discover what technology can make possible.</p>
+<div class="actions reveal delay3">
+<a class="btn" href="#create">Start creating ↗</a>
+<a class="btn ghost" href="#kiv">Talk to KIV</a>
+</div>
+</div>
+<div class="hero-visual reveal delay2">
+<div class="orb"></div>
+<div class="float-tag tag1">✦ Ideas into possibilities</div>
+<div class="float-tag tag2">◈ Explore in 3D</div>
+</div>
+</section>
+
+<section id="features">
+<div class="section-head">
+<div><div class="eyebrow">THE KYVORA EXPERIENCE</div><h2>One space. More possibilities.</h2></div>
+<p>Explore the first set of KYVORA tools. This is the foundation — more modules can be added as the platform grows.</p>
+</div>
+<div class="grid">
+<article class="feature reveal"><div class="ico">✧</div><h3>KIV AI Assistant</h3><p>A dedicated assistant interface for questions, brainstorming, explanations and ideas.</p></article>
+<article class="feature reveal delay1"><div class="ico">⬡</div><h3>3D Creator</h3><p>Turn a simple prompt into a basic 3D shape, then rotate and inspect it.</p></article>
+<article class="feature reveal delay2"><div class="ico">⌘</div><h3>Idea Lab</h3><p>A space to develop concepts, plan projects and turn big thoughts into smaller steps.</p></article>
+<article class="feature reveal"><div class="ico">◌</div><h3>Learning Hub</h3><p>Explore technology, science, design and creative problem-solving.</p></article>
+<article class="feature reveal delay1"><div class="ico">▣</div><h3>Project Space</h3><p>Organise concepts and keep track of what you want to build next.</p></article>
+<article class="feature reveal delay2"><div class="ico">↗</div><h3>Always evolving</h3><p>A flexible foundation for future tools, accounts and collaboration features.</p></article>
+</div>
+</section>
+
+<section id="create">
+<div class="section-head">
+<div><div class="eyebrow">KYVORA CREATE</div><h2>Bring an idea into 3D.</h2></div>
+<p>Type a shape idea, choose a colour, and explore the model. Drag to rotate and use the controls to zoom.</p>
+</div>
+<div class="workspace">
+<div class="panel">
+<h3>3D Idea Studio</h3>
+<div class="sub">Try: sphere, cube, cone, or torus.</div>
+<div class="canvas-wrap" id="three-stage">Loading 3D studio…</div>
+<div class="controls">
+<input id="shape-prompt" placeholder="Describe a shape (e.g. glowing sphere)">
+<input id="shape-color" type="color" value="#a78bfa" style="flex:0 0 48px;padding:4px">
+<button id="make-shape">Create</button>
+</div>
+<div class="note">Prototype: this version creates basic geometric shapes. Advanced AI-generated models require a connected generation service.</div>
+</div>
+
+<div class="panel" id="kiv">
+<h3>Meet KIV ✦</h3>
+<div class="sub">Your KYVORA idea companion.</div>
+<div class="chatbox">
+<div class="chat-messages" id="messages">
+<div class="bubble bot">Hey! I'm KIV, the KYVORA assistant prototype. Tell me what you're imagining!</div>
+</div>
+<form class="chat-form" id="chat-form">
+<input id="chat-input" placeholder="Ask KIV something…" autocomplete="off">
+<button type="submit">Send</button>
+</form>
+</div>
+<div class="note">KIV currently uses demo responses. A secure backend is needed for real AI.</div>
+</div>
+</div>
+</section>
+
+<section id="about">
+<div class="about">
+<div>
+<div class="eyebrow">THE VISION</div>
+<h2 style="font-size:clamp(2.2rem,5vw,4rem)">Built for the curious.</h2>
+<p style="color:var(--muted);line-height:1.8">KYVORA is being built around a simple idea: people should have a place to explore ambitious thoughts, learn new skills and create things they once thought were out of reach.</p>
+</div>
+<div class="about-card">
+<div class="eyebrow">FOUNDER & LEADERSHIP</div>
+<h3>Keith Hinkel</h3>
+<div style="color:#c4b5fd">Founder & CEO, KYVORA</div>
+<p>Have a question, suggestion or collaboration idea? Reach out using the email below.</p>
+<a class="btn" href="mailto:keithhinkel33@gmail.com">Email the CEO ↗</a>
+</div>
+</div>
+</section>
+
+<section>
+<div class="contact">
+<div>
+<div class="eyebrow">LET'S CONNECT</div>
+<h2>Have an idea for KYVORA?</h2>
+<div style="color:var(--muted)">Contact KYVORA leadership</div>
+</div>
+<a class="btn" href="mailto:keithhinkel33@gmail.com">Send an email ↗</a>
+</div>
+</section>
+</main>
+
+<footer>
+<div>© <span id="year"></span> KYVORA. Built to imagine beyond.</div>
+<div>KYVORA</div>
+</footer>
+
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js';
+
+const stage=document.getElementById('three-stage');
+const scene=new THREE.Scene();
+scene.background=new THREE.Color('#10121b');
+
+const camera=new THREE.PerspectiveCamera(50,1,0.1,100);
+camera.position.set(4,3,5);
+
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+stage.innerHTML='';
+stage.appendChild(renderer.domElement);
+
+const controls=new OrbitControls(camera,renderer.domElement);
+controls.enableDamping=true;
+controls.autoRotate=true;
+
+scene.add(new THREE.AmbientLight(0xffffff,1.5));
+const light=new THREE.DirectionalLight(0xffffff,2.2);
+light.position.set(4,6,5);
+scene.add(light);
+
+const grid=new THREE.GridHelper(10,20,0x6b5ca5,0x292b3a);
+grid.position.y=-1.25;
+scene.add(grid);
+
+let model;
+
+function buildShape(type='sphere',color='#a78bfa'){
+if(model){
+scene.remove(model);
+model.geometry.dispose();
+model.material.dispose();
+}
+let geometry;
+if(type.includes('cube')||type.includes('box'))
+geometry=new THREE.BoxGeometry(1.8,1.8,1.8);
+else if(type.includes('cone')||type.includes('pyramid'))
+geometry=new THREE.ConeGeometry(1.1,2,48);
+else if(type.includes('torus')||type.includes('ring')||type.includes('donut'))
+geometry=new THREE.TorusKnotGeometry(.8,.25,120,16);
+else
+geometry=new THREE.SphereGeometry(1.25,64,48);
+
+const material=new THREE.MeshStandardMaterial({
+color,metalness:.35,roughness:.25
+});
+model=new THREE.Mesh(geometry,material);
+model.position.y=.1;
+scene.add(model);
+}
+
+buildShape();
+
+function resize(){
+const w=Math.max(stage.clientWidth,1);
+const h=Math.max(stage.clientHeight,1);
+camera.aspect=w/h;
+camera.updateProjectionMatrix();
+renderer.setSize(w,h,false);
+}
+new ResizeObserver(resize).observe(stage);
+resize();
+
+function animate(){
+requestAnimationFrame(animate);
+controls.update();
+renderer.render(scene,camera);
+}
+animate();
+
+document.getElementById('make-shape').addEventListener('click',()=>{
+const prompt=document.getElementById('shape-prompt').value.toLowerCase();
+buildShape(prompt,document.getElementById('shape-color').value);
+});
+document.getElementById('shape-prompt').addEventListener('keydown',e=>{
+if(e.key==='Enter')document.getElementById('make-shape').click();
+});
+</script>
+
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+
+const form=document.getElementById('chat-form');
+const input=document.getElementById('chat-input');
+const messages=document.getElementById('messages');
+
+function addBubble(text,kind){
+const el=document.createElement('div');
+el.className='bubble '+kind;
+el.textContent=text;
+messages.appendChild(el);
+messages.scrollTop=messages.scrollHeight;
+}
+
+function kivReply(text){
+const t=text.toLowerCase();
+if(t.includes('kyvora'))
+return 'KYVORA is a creative technology platform. We can build it step by step.';
+if(t.includes('3d')||t.includes('model'))
+return 'The current 3D studio supports a sphere, cube, cone and torus.';
+if(t.includes('idea')||t.includes('build')||t.includes('project'))
+return 'Interesting idea! Describe the problem it solves and who would use it.';
+if(t.includes('hello')||t.includes('hi'))
+return 'Hey! What are we imagining or building today?';
+return 'I am the first KIV demo, so my replies are limited for now. A secure AI connection will let me help more deeply.';
+}
+
+form.addEventListener('submit',e=>{
+e.preventDefault();
+const value=input.value.trim();
+if(!value)return;
+addBubble(value,'user');
+input.value='';
+setTimeout(()=>addBubble(kivReply(value),'bot'),350);
+});
+</script>
+</body>
+</html>
+
